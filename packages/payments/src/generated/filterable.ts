@@ -4,6 +4,7 @@ export interface FilterableProperties {
   "/api/v1/companies": "status";
   "/api/v1/invoices": "sellerId" | "customerCompanyId" | "status" | "issuedFrom" | "issuedTo";
   "/api/v1/memberships": "companyId" | "personId" | "relationshipNameId" | "asOf";
+  "/api/v1/payment-balances": "invoiceId" | "state";
   "/api/v1/payments": "sellerId" | "invoiceId" | "kind" | "method" | "channel" | "paidAt";
   "/api/v1/people": "status";
 }
