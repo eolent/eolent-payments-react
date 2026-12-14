@@ -505,6 +505,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/payment-balances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The balances of the invoices that have a record, by invoice; filter[invoiceId] and filter[state]. An invoice with no record has no balance and is not listed. */
+        get: operations["paymentsBalancesList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payment-balances/{invoiceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The balance of one invoice: grand total, sum paid, outstanding, state and version. 404 for an invoice that has no record yet. */
+        get: operations["paymentsBalancesGet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/payments": {
         parameters: {
             query?: never;
@@ -530,10 +564,44 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** One payment record. */
+        /** One payment record, with the refunds and the reversal that point at it. */
         get: operations["paymentsPaymentsGet"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{paymentId}/actions/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel a record made by mistake with a reversal of its full amount, which takes the original's method, channel, location and register and has its own paidAt; answers with the reversal. It targets a payment or a refund, never a reversal; a record is reversed at most once; a payment with refunds that are not reversed cannot be reversed. Needs an Idempotency-Key. */
+        post: operations["paymentsPaymentsReverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{paymentId}/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Give back part or all of a payment: at most its amount minus its refunds that are not reversed. The refund has its own method, channel and paidAt, and the payment's currency, invoice and seller; the caller sends a positive amount and the record keeps it negative. A reversed payment cannot be refunded. Needs an Idempotency-Key. */
+        post: operations["paymentsPaymentsRefund"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5645,6 +5713,157 @@ export interface operations {
             };
         };
     };
+    paymentsBalancesList: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+                sort?: string;
+                includeTotal?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The balances of the invoices that have a record, by invoice; filter[invoiceId] and filter[state]. An invoice with no record has no balance and is not listed. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            invoiceId: string;
+                            /** Format: uuid */
+                            sellerId: string;
+                            invoiceNumber: string | null;
+                            currency: string;
+                            grandTotal: number;
+                            paidAmount: number;
+                            outstanding: number;
+                            state: string;
+                            version: number;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        }[];
+                        nextCursor: string | null;
+                        /** @default null */
+                        totalCount?: number | null;
+                    };
+                };
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    paymentsBalancesGet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The balance of one invoice: grand total, sum paid, outstanding, state and version. 404 for an invoice that has no record yet. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uuid */
+                        invoiceId: string;
+                        /** Format: uuid */
+                        sellerId: string;
+                        invoiceNumber: string | null;
+                        currency: string;
+                        grandTotal: number;
+                        paidAmount: number;
+                        outstanding: number;
+                        state: string;
+                        version: number;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        updatedAt: string;
+                    };
+                };
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The resource does not exist or is not visible to the caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     paymentsPaymentsList: {
         parameters: {
             query?: {
@@ -5874,8 +6093,176 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description One payment record. */
+            /** @description One payment record, with the refunds and the reversal that point at it. */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        refunds: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            sellerId: string;
+                            /** Format: uuid */
+                            invoiceId: string | null;
+                            invoiceNumber: string | null;
+                            kind: string;
+                            /** Format: uuid */
+                            originalPaymentId: string | null;
+                            method: string;
+                            channel: string;
+                            /** Format: date-time */
+                            paidAt: string;
+                            amount: number;
+                            currency: string;
+                            accountingAmount: number;
+                            accountingCurrency: string;
+                            locationCode: string | null;
+                            registerCode: string | null;
+                            receiptNumber: string | null;
+                            note: string | null;
+                            recordedAtConfirmation: boolean;
+                            /** Format: uuid */
+                            recordedBy: string | null;
+                            /** Format: date-time */
+                            recordedAt: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        }[];
+                        reversal: {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            sellerId: string;
+                            /** Format: uuid */
+                            invoiceId: string | null;
+                            invoiceNumber: string | null;
+                            kind: string;
+                            /** Format: uuid */
+                            originalPaymentId: string | null;
+                            method: string;
+                            channel: string;
+                            /** Format: date-time */
+                            paidAt: string;
+                            amount: number;
+                            currency: string;
+                            accountingAmount: number;
+                            accountingCurrency: string;
+                            locationCode: string | null;
+                            registerCode: string | null;
+                            receiptNumber: string | null;
+                            note: string | null;
+                            recordedAtConfirmation: boolean;
+                            /** Format: uuid */
+                            recordedBy: string | null;
+                            /** Format: date-time */
+                            recordedAt: string;
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        } | null;
+                        /** Format: uuid */
+                        id?: string;
+                        /** Format: uuid */
+                        sellerId?: string;
+                        /** Format: uuid */
+                        invoiceId?: string | null;
+                        invoiceNumber?: string | null;
+                        kind?: string;
+                        /** Format: uuid */
+                        originalPaymentId?: string | null;
+                        method?: string;
+                        channel?: string;
+                        /** Format: date-time */
+                        paidAt?: string;
+                        amount?: number;
+                        currency?: string;
+                        accountingAmount?: number;
+                        accountingCurrency?: string;
+                        locationCode?: string | null;
+                        registerCode?: string | null;
+                        receiptNumber?: string | null;
+                        note?: string | null;
+                        recordedAtConfirmation?: boolean;
+                        /** Format: uuid */
+                        recordedBy?: string | null;
+                        /** Format: date-time */
+                        recordedAt?: string;
+                        /** Format: date-time */
+                        createdAt?: string;
+                        /** Format: date-time */
+                        updatedAt?: string;
+                    };
+                };
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The resource does not exist or is not visible to the caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    paymentsPaymentsReverse: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A key chosen by the client for this request: a repeated request with the same key and body returns the original response, the same key with another body is refused with 422. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                paymentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: date-time */
+                    paidAt: string | null;
+                    /** @default null */
+                    note?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Cancel a record made by mistake with a reversal of its full amount, which takes the original's method, channel, location and register and has its own paidAt; answers with the reversal. It targets a payment or a refund, never a reversal; a record is reversed at most once; a payment with refunds that are not reversed cannot be reversed. Needs an Idempotency-Key. */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5944,6 +6331,154 @@ export interface operations {
             };
             /** @description The resource does not exist or is not visible to the caller. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The Idempotency-Key was used with a different request. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description A request with the same Idempotency-Key is still being processed, or the service is unavailable; retry after the number of seconds in the Retry-After header. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    paymentsPaymentsRefund: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description A key chosen by the client for this request: a repeated request with the same key and body returns the original response, the same key with another body is refused with 422. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                paymentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    method: string | null;
+                    /** Format: date-time */
+                    paidAt: string | null;
+                    amount: number | null;
+                    /** @default null */
+                    channel?: string | null;
+                    /** @default null */
+                    locationCode?: string | null;
+                    /** @default null */
+                    registerCode?: string | null;
+                    /** @default null */
+                    receiptNumber?: string | null;
+                    /** @default null */
+                    note?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Give back part or all of a payment: at most its amount minus its refunds that are not reversed. The refund has its own method, channel and paidAt, and the payment's currency, invoice and seller; the caller sends a positive amount and the record keeps it negative. A reversed payment cannot be refunded. Needs an Idempotency-Key. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uuid */
+                        sellerId: string;
+                        /** Format: uuid */
+                        invoiceId: string | null;
+                        invoiceNumber: string | null;
+                        kind: string;
+                        /** Format: uuid */
+                        originalPaymentId: string | null;
+                        method: string;
+                        channel: string;
+                        /** Format: date-time */
+                        paidAt: string;
+                        amount: number;
+                        currency: string;
+                        accountingAmount: number;
+                        accountingCurrency: string;
+                        locationCode: string | null;
+                        registerCode: string | null;
+                        receiptNumber: string | null;
+                        note: string | null;
+                        recordedAtConfirmation: boolean;
+                        /** Format: uuid */
+                        recordedBy: string | null;
+                        /** Format: date-time */
+                        recordedAt: string;
+                        /** Format: date-time */
+                        createdAt: string;
+                        /** Format: date-time */
+                        updatedAt: string;
+                    };
+                };
+            };
+            /** @description The request is malformed or fails validation, or a tenant is required. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Missing, invalid or expired credentials. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The caller lacks the permission, the feature is off, or the tenant is suspended or does not match. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The resource does not exist or is not visible to the caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The Idempotency-Key was used with a different request. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description A request with the same Idempotency-Key is still being processed, or the service is unavailable; retry after the number of seconds in the Retry-After header. */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

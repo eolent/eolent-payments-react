@@ -4,6 +4,7 @@ export interface SortableProperties {
   "/api/v1/companies": "createdAt";
   "/api/v1/invoices": "createdAt";
   "/api/v1/memberships": "createdAt";
+  "/api/v1/payment-balances": "invoiceId";
   "/api/v1/payments": "paidAt";
   "/api/v1/people": "createdAt";
 }
