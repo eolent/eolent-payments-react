@@ -37,11 +37,11 @@ run("npm", [
 mkdirSync(join(project, "src"));
 writeFileSync(
   join(project, "src", "index.ts"),
-  `import { createPaymentsClient, PaymentsClientProvider } from "@eolent/payments";
+  `import { createPaymentsClient, PaymentsClientProvider, paymentsMessages, paymentsModule } from "@eolent/payments";
 import type { PaymentsClient } from "@eolent/payments";
 
 const client: PaymentsClient = createPaymentsClient({ baseUrl: "https://api.example.com" });
-export const used = [client, PaymentsClientProvider];
+export const used = [client, PaymentsClientProvider, paymentsMessages, paymentsModule()];
 `,
 );
 writeFileSync(
