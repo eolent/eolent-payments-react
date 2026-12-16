@@ -26,6 +26,7 @@ tests/                        repository-level tests
 6. The screens draw only with `@eolent/ui` and `@eolent/shell`: no class, style or styling import.
 7. Sign off every commit (`git commit -s`).
 8. Public repository: no secrets, personal data, private names or machine paths; sample data is invented.
+9. Before you build a new feature, check the hub's [list of planned commercial add-ons](https://github.com/eolent/eolent/blob/main/docs/free-and-commercial.md#planned-commercial-add-ons). A feature on it is not added to the open-source repositories; tell the person you work for instead (hub [ADR 0028](https://github.com/eolent/eolent/blob/main/docs/adr/0028-commercial-features-and-contributions.md)).
 
 ## Checks before proposing a change
 
