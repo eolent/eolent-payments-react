@@ -1,6 +1,6 @@
 {
   "name": "@eolent/payments",
-  "version": "0.2.0-alpha.9",
+  "version": "0.2.0-alpha.13",
   "description": "The Payments screens of Eolent: payments received against invoices, refunds, reversals and balances, as a frontend module for the shell. An add-on module, released with eolent-payments-dotnet.",
   "license": "Apache-2.0",
   "repository": {
@@ -19,10 +19,10 @@
     "check:generated": "node scripts/generate.ts --check"
   },
   "peerDependencies": {
-    "@eolent/api-client": ">=0.2.0-alpha.9 <0.3.0",
-    "@eolent/core": ">=0.2.0-alpha.9 <0.3.0",
-    "@eolent/shell": ">=0.2.0-alpha.9 <0.3.0",
-    "@eolent/ui": ">=0.2.0-alpha.9 <0.3.0",
+    "@eolent/api-client": ">=0.2.0-alpha.13 <0.3.0",
+    "@eolent/core": ">=0.2.0-alpha.13 <0.3.0",
+    "@eolent/shell": ">=0.2.0-alpha.13 <0.3.0",
+    "@eolent/ui": ">=0.2.0-alpha.13 <0.3.0",
     "react": "^19.0.0"
   },
   "devDependencies": {

@@ -6167,36 +6167,36 @@ export interface operations {
                             updatedAt: string;
                         } | null;
                         /** Format: uuid */
-                        id?: string;
+                        id: string;
                         /** Format: uuid */
-                        sellerId?: string;
+                        sellerId: string;
                         /** Format: uuid */
-                        invoiceId?: string | null;
-                        invoiceNumber?: string | null;
-                        kind?: string;
+                        invoiceId: string | null;
+                        invoiceNumber: string | null;
+                        kind: string;
                         /** Format: uuid */
-                        originalPaymentId?: string | null;
-                        method?: string;
-                        channel?: string;
+                        originalPaymentId: string | null;
+                        method: string;
+                        channel: string;
                         /** Format: date-time */
-                        paidAt?: string;
-                        amount?: number;
-                        currency?: string;
-                        accountingAmount?: number;
-                        accountingCurrency?: string;
-                        locationCode?: string | null;
-                        registerCode?: string | null;
-                        receiptNumber?: string | null;
-                        note?: string | null;
-                        recordedAtConfirmation?: boolean;
+                        paidAt: string;
+                        amount: number;
+                        currency: string;
+                        accountingAmount: number;
+                        accountingCurrency: string;
+                        locationCode: string | null;
+                        registerCode: string | null;
+                        receiptNumber: string | null;
+                        note: string | null;
+                        recordedAtConfirmation: boolean;
                         /** Format: uuid */
-                        recordedBy?: string | null;
+                        recordedBy: string | null;
                         /** Format: date-time */
-                        recordedAt?: string;
+                        recordedAt: string;
                         /** Format: date-time */
-                        createdAt?: string;
+                        createdAt: string;
                         /** Format: date-time */
-                        updatedAt?: string;
+                        updatedAt: string;
                     };
                 };
             };
