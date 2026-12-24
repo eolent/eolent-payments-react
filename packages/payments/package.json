@@ -1,6 +1,6 @@
 {
   "name": "@eolent/payments",
-  "version": "0.2.0-alpha.13",
+  "version": "0.2.0-alpha.14",
   "description": "The Payments screens of Eolent: payments received against invoices, refunds, reversals and balances, as a frontend module for the shell. An add-on module, released with eolent-payments-dotnet.",
   "license": "Apache-2.0",
   "repository": {
