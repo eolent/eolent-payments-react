@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.14
+
+Released with `Eolent.Payments` `0.2.0-alpha.14` (eolent-payments-dotnet). **Upgrade from `0.2.0-alpha.13`:** raise `@eolent/payments` to `0.2.0-alpha.14`, and use it with the backend `Eolent.Payments` `0.2.0-alpha.14`. The kit range is unchanged (`>=0.2.0-alpha.13 <0.3.0`). Nothing in the module itself changed between `0.2.0-alpha.13` and this version.
+
+### Changed
+
+- **Built and tested against the kit `0.2.0-alpha.14`** (`@eolent/api-client`, `@eolent/core`, `@eolent/shell`, `@eolent/ui`), one version for all of Eolent (hub ADR 0024). The screens, and the description they are generated from (the golden file of `Eolent.Payments` `0.2.0-alpha.14`, unchanged), did not change.
+
 ## 0.2.0-alpha.13
 
 Released with `Eolent.Payments` `0.2.0-alpha.13` (eolent-payments-dotnet). **Upgrade note:** it needs the kit (`@eolent/api-client`, `core`, `shell`, `ui`) `0.2.0-alpha.13` or later in the `0.2` minor, and the backend module `0.2.0-alpha.13`. Versions alpha.10 to alpha.12 of this package were never released. The typed client is generated from the golden description of eolent-payments-dotnet at `0.2.0-alpha.13`.
