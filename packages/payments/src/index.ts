@@ -11,7 +11,7 @@ export { MissingClientError, PaymentsClientProvider, useClient } from "./client.
 export { BalancesPage, stateVariant } from "./balances.tsx";
 export { RecordPaymentDialog, RefundDialog, ReverseDialog, amountOf } from "./forms.tsx";
 export { PaymentDetail, PaymentsPage, apiFilterOf, canRefund, canReverse } from "./payments.tsx";
-export { paymentsMessages } from "./messages.ts";
+export { paymentsLanguages, paymentsMessages } from "./messages.ts";
 export { paymentsModule } from "./module.ts";
 export {
   balanceStates,
