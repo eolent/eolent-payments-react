@@ -1,6 +1,6 @@
 import type { ModuleMessages } from "@eolent/shell/data";
 
-/** The texts of the Payments screens, by culture; every key starts with `payments.` (register them with `createMessageCatalog().register("payments", paymentsMessages)`). */
+/** The texts of the Payments screens, by culture; every key starts with `payments.` (register them with `createMessageCatalog().register("payments", { ...paymentsMessages, ...paymentsLanguages })`). */
 export const paymentsMessages: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   en: {
     "payments.menu.payments": "Payments",
