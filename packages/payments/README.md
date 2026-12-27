@@ -13,14 +13,14 @@ Known limits of this version: the seller and the invoice of a new payment are en
 ## Use
 
 ```ts
-import { createPaymentsClient, paymentsMessages, paymentsModule } from "@eolent/payments";
+import { createPaymentsClient, paymentsLanguages, paymentsMessages, paymentsModule } from "@eolent/payments";
 
 const paymentsClient = createPaymentsClient({
   baseUrl: "https://api.example.com",
   getToken: () => session.getToken(),
 }); // the options of createClient of @eolent/api-client
 registry.register(paymentsModule());
-catalog.register("payments", paymentsMessages);
+catalog.register("payments", { ...paymentsMessages, ...paymentsLanguages });
 // <PaymentsClientProvider client={paymentsClient}> around the shell
 ```
 
@@ -30,7 +30,7 @@ The module does not render a page of its own. An Eolent application's web projec
 
 1. **The backend has the module.** The application's host references `Eolent.Payments` (and Invoicing, which it needs) and adds the module, so the API serves its operations and its permissions exist.
 2. **Install the package** in the web project: `npm install @eolent/payments` (the kit is already there).
-3. **Register it** in `src/modules/index.ts`: `registry.register(paymentsModule())` and `catalog.register("payments", paymentsMessages)`.
+3. **Register it** in `src/modules/index.ts`: `registry.register(paymentsModule())` and `catalog.register("payments", { ...paymentsMessages, ...paymentsLanguages })`.
 4. **Give it its client** in `src/App.tsx`: wrap the `<Shell>` in `<PaymentsClientProvider client={createPaymentsClient(options)}>`, with the same options (`baseUrl`, `getToken`) as the application's own client.
 
 ## API
@@ -48,6 +48,7 @@ The module does not render a page of its own. An Eolent application's web projec
 - `PaymentsClientProvider` (function): Gives the screens of the module the client of the backend.
 - `useClient` (function): The client of the nearest provider.
 - `paymentsModule` (function): The frontend module: a route and a menu entry per screen (`/payments`, `/payments/:id`, `/payment-balances`, under the menu group _sales_), with the permission `Payments.Payments.Read`.
+- `paymentsLanguages` (value): The other languages of the Payments screens, one lazy file each (German, Spanish, French, Italian, Brazilian Portuguese, Polish, Dutch, Slovak, Japanese, Simplified Chinese; machine drafts, unreviewed): register with `catalog.register("payments", { ...paymentsMessages, ...paymentsLanguages })` and the catalog loads a language when the person chooses it. Needs `@eolent/shell` 0.2.0-alpha.16 or later.
 - `paymentsMessages` (const): The texts of the screens in English and Czech; every key starts with `payments.`.
 - `PaymentsPage` (function): The payments: the list with its filters, the open record, and the form that records a payment.
 - `PaymentDetail` (function): One record with its refunds and its reversal, and the actions refund and reverse.

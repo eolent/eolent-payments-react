@@ -1,3 +1,5 @@
+import type { ModuleMessages } from "@eolent/shell/data";
+
 /** The texts of the Payments screens, by culture; every key starts with `payments.` (register them with `createMessageCatalog().register("payments", paymentsMessages)`). */
 export const paymentsMessages: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   en: {
@@ -181,4 +183,18 @@ export const paymentsMessages: Readonly<Record<string, Readonly<Record<string, s
     "payments.state.paid": "Zaplaceno",
     "payments.state.overpaid": "Přeplaceno",
   },
+};
+
+/** The other languages of the Payments screens, one lazy file each (`messages.de.ts`, ...; German, Spanish, French, Italian, Brazilian Portuguese, Polish, Dutch, Slovak, Japanese, Simplified Chinese; machine drafts, unreviewed). Register them with the English and Czech texts: `catalog.register("payments", { ...paymentsMessages, ...paymentsLanguages })`; the catalog loads a language when the person chooses it. */
+export const paymentsLanguages: Readonly<Record<string, ModuleMessages>> = {
+  de: () => import("./messages.de.ts"),
+  es: () => import("./messages.es.ts"),
+  fr: () => import("./messages.fr.ts"),
+  it: () => import("./messages.it.ts"),
+  "pt-BR": () => import("./messages.pt-BR.ts"),
+  pl: () => import("./messages.pl.ts"),
+  nl: () => import("./messages.nl.ts"),
+  sk: () => import("./messages.sk.ts"),
+  ja: () => import("./messages.ja.ts"),
+  "zh-Hans": () => import("./messages.zh-Hans.ts"),
 };
