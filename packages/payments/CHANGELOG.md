@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.0-alpha.19
+
+**Upgrade from `0.2.0-alpha.18`:** raise `@eolent/payments` to `0.2.0-alpha.19`, and use it with the backend `Eolent.Payments` `0.2.0-alpha.19`. The peer range of `@eolent/shell` is unchanged (`>=0.2.0-alpha.16 <0.3.0`). Built on the kit `0.2.0-alpha.19`.
+
+- Released with every kernel release at the kernel's version (hub ADR 0024); the package itself did not change.
+
 ## 0.2.0-alpha.18
 
 **Upgrade from `0.2.0-alpha.17`:** raise `@eolent/payments` to `0.2.0-alpha.18`, and use it with the backend `Eolent.Payments` `0.2.0-alpha.18`. The peer range of `@eolent/shell` is now `>=0.2.0-alpha.16 <0.3.0` (see Changed below). Built on the kit `0.2.0-alpha.18`.
